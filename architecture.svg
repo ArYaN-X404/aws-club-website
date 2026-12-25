@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" width="980" height="650" role="img" aria-labelledby="title desc">
+  <title id="title">AWS Club Website — AWS Architecture Diagram</title>
+  <desc id="desc">Two honest AWS static hosting patterns: Option 1 shows the active AWS Amplify Hosting setup with GitHub CI/CD and Amplify-managed Amazon CloudFront. Option 2 shows the alternative Amazon S3 plus Amazon CloudFront architecture (and optional future media bucket for club assets). No separate S3 bucket is set up in the current Amplify deployment.</desc>
+
+  <defs>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF9900" />
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9FAEC4" />
+    </marker>
+    <style>
+      text { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="980" height="650" rx="16" fill="#080C14" />
+  <rect x="1" y="1" width="978" height="648" rx="15" fill="none" stroke="rgba(226,232,240,0.14)" stroke-width="1" />
+
+  <!-- Title -->
+  <text x="36" y="44" fill="#F5F7FA" font-size="21" font-weight="700">AWS Club Website — AWS Architecture</text>
+  <text x="36" y="67" fill="#9FAEC4" font-size="13">How AWS Amplify, Amazon S3, and Amazon CloudFront fit together for static hosting</text>
+
+  <!-- ===================================================================== -->
+  <!-- OPTION 1: ACTIVE DEPLOYMENT (AWS AMPLIFY HOSTING)                     -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="92" width="908" height="248" rx="14" fill="#0D1320" stroke="rgba(255,153,0,0.4)" stroke-width="1.25" />
+
+  <!-- Section header + Active badge -->
+  <rect x="56" y="110" width="92" height="22" rx="6" fill="rgba(255,153,0,0.14)" stroke="rgba(255,153,0,0.45)" stroke-width="1" />
+  <text x="102" y="125" fill="#FFB84D" font-size="10" font-weight="600" text-anchor="middle" class="mono">ACTIVE SETUP</text>
+  <text x="162" y="126" fill="#F5F7FA" font-size="14" font-weight="700">Option 1 — AWS Amplify Hosting (Git-based deploy)</text>
+
+  <!-- AWS Cloud boundary (Option 1) -->
+  <rect x="566" y="140" width="358" height="184" rx="12" fill="#0A101B" stroke="#FF9900" stroke-width="1.25" stroke-dasharray="6 4" />
+  <text x="584" y="159" fill="#FF9900" font-size="10" font-weight="700" letter-spacing="0.08em" class="mono">AWS CLOUD</text>
+
+  <!-- Deploy flow row -->
+  <text x="56" y="164" fill="#7C8CA4" font-size="10" font-weight="600" letter-spacing="0.07em" class="mono">DEPLOY FLOW</text>
+
+  <!-- Developer -->
+  <rect x="56" y="174" width="160" height="60" rx="9" fill="#121A2B" stroke="rgba(226,232,240,0.2)" stroke-width="1" />
+  <text x="136" y="200" fill="#F5F7FA" font-size="14" font-weight="600" text-anchor="middle">Developer</text>
+  <text x="136" y="218" fill="#9FAEC4" font-size="11" text-anchor="middle">HTML / CSS / JS</text>
+
+  <!-- Arrow Developer -> GitHub -->
+  <line x1="218" y1="204" x2="294" y2="204" stroke="#9FAEC4" stroke-width="1.8" marker-end="url(#arrMuted)" />
+  <rect x="229" y="182" width="54" height="16" rx="4" fill="#0D1320" />
+  <text x="256" y="193" fill="#9FAEC4" font-size="10" text-anchor="middle" class="mono">git push</text>
+
+  <!-- GitHub -->
+  <rect x="300" y="174" width="174" height="60" rx="9" fill="#121A2B" stroke="rgba(226,232,240,0.2)" stroke-width="1" />
+  <text x="387" y="200" fill="#F5F7FA" font-size="14" font-weight="600" text-anchor="middle">GitHub</text>
+  <text x="387" y="218" fill="#9FAEC4" font-size="11" text-anchor="middle">Source repository</text>
+
+  <!-- Arrow GitHub -> Amplify -->
+  <line x1="476" y1="204" x2="604" y2="204" stroke="#FF9900" stroke-width="1.8" marker-end="url(#arrOrange)" />
+  <rect x="488" y="182" width="76" height="16" rx="4" fill="#0D1320" />
+  <text x="526" y="193" fill="#FFB84D" font-size="10" text-anchor="middle" class="mono">auto deploy</text>
+
+  <!-- Amplify Hosting -->
+  <rect x="610" y="172" width="292" height="62" rx="9" fill="#192235" stroke="#FF9900" stroke-width="1.5" />
+  <text x="756" y="198" fill="#F5F7FA" font-size="14" font-weight="700" text-anchor="middle">AWS Amplify Hosting</text>
+  <text x="756" y="217" fill="#9FAEC4" font-size="11" text-anchor="middle">Static storage, CI/CD builds &amp; HTTPS</text>
+
+  <!-- Visitor flow row -->
+  <text x="56" y="246" fill="#7C8CA4" font-size="10" font-weight="600" letter-spacing="0.07em" class="mono">VISITOR FLOW</text>
+
+  <!-- Visitor -->
+  <rect x="56" y="256" width="160" height="58" rx="9" fill="#121A2B" stroke="rgba(226,232,240,0.2)" stroke-width="1" />
+  <text x="136" y="281" fill="#F5F7FA" font-size="14" font-weight="600" text-anchor="middle">Visitor</text>
+  <text x="136" y="299" fill="#9FAEC4" font-size="11" text-anchor="middle">Phone or desktop</text>
+
+  <!-- Arrow Visitor -> CloudFront -->
+  <line x1="218" y1="285" x2="604" y2="285" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrSky)" />
+  <rect x="352" y="263" width="96" height="16" rx="4" fill="#0D1320" />
+  <text x="400" y="274" fill="#7DD3FC" font-size="10" text-anchor="middle" class="mono">HTTPS request</text>
+
+  <!-- CloudFront (managed by Amplify) -->
+  <rect x="610" y="252" width="292" height="62" rx="9" fill="#121A2B" stroke="#38BDF8" stroke-width="1.4" />
+  <text x="756" y="276" fill="#F5F7FA" font-size="14" font-weight="600" text-anchor="middle">Amazon CloudFront</text>
+  <text x="756" y="294" fill="#7DD3FC" font-size="11" font-weight="600" text-anchor="middle">managed by Amplify</text>
+  <text x="756" y="307" fill="#9FAEC4" font-size="10" text-anchor="middle">Global edge CDN caching</text>
+
+  <!-- Arrow CloudFront -> Amplify -->
+  <line x1="756" y1="250" x2="756" y2="236" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrSky)" />
+
+  <!-- ===================================================================== -->
+  <!-- OPTION 2: ALTERNATIVE PATTERN (AMAZON S3 + CLOUDFRONT)                -->
+  <!-- ===================================================================== -->
+  <rect x="36" y="358" width="908" height="222" rx="14" fill="#0D1320" stroke="rgba(226,232,240,0.16)" stroke-width="1.25" />
+
+  <!-- Section header + Alternative badge -->
+  <rect x="56" y="376" width="144" height="22" rx="6" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.35)" stroke-width="1" />
+  <text x="128" y="391" fill="#7DD3FC" font-size="10" font-weight="600" text-anchor="middle" class="mono">ALTERNATIVE / FUTURE</text>
+  <text x="214" y="392" fill="#F5F7FA" font-size="14" font-weight="700">Option 2 — Amazon S3 + Amazon CloudFront (custom origin)</text>
+
+  <!-- AWS Cloud boundary (Option 2) -->
+  <rect x="326" y="408" width="598" height="154" rx="12" fill="#0A101B" stroke="rgba(56,189,248,0.45)" stroke-width="1.25" stroke-dasharray="6 4" />
+  <text x="344" y="427" fill="#7DD3FC" font-size="10" font-weight="700" letter-spacing="0.08em" class="mono">AWS CLOUD (OPTIONAL MANUAL SETUP)</text>
+
+  <!-- Visitor / Browser -->
+  <rect x="56" y="454" width="160" height="68" rx="9" fill="#121A2B" stroke="rgba(226,232,240,0.2)" stroke-width="1" />
+  <text x="136" y="483" fill="#F5F7FA" font-size="14" font-weight="600" text-anchor="middle">Visitor</text>
+  <text x="136" y="502" fill="#9FAEC4" font-size="11" text-anchor="middle">Phone or desktop</text>
+
+  <!-- Arrow Visitor -> CloudFront (S3 pattern) -->
+  <line x1="218" y1="488" x2="352" y2="488" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrSky)" />
+  <rect x="242" y="466" width="84" height="16" rx="4" fill="#0D1320" />
+  <text x="284" y="477" fill="#7DD3FC" font-size="10" text-anchor="middle" class="mono">HTTPS + TLS</text>
+
+  <!-- CloudFront -->
+  <rect x="358" y="450" width="230" height="76" rx="9" fill="#121A2B" stroke="#38BDF8" stroke-width="1.4" />
+  <text x="473" y="479" fill="#F5F7FA" font-size="14" font-weight="600" text-anchor="middle">Amazon CloudFront</text>
+  <text x="473" y="497" fill="#9FAEC4" font-size="11" text-anchor="middle">CDN edge caching + custom domain</text>
+  <text x="473" y="513" fill="#7DD3FC" font-size="10" text-anchor="middle" class="mono">Origin Access Control (OAC)</text>
+
+  <!-- Arrow CloudFront -> S3 -->
+  <line x1="590" y1="488" x2="660" y2="488" stroke="#FF9900" stroke-width="1.8" marker-end="url(#arrOrange)" />
+  <rect x="596" y="466" width="58" height="16" rx="4" fill="#0D1320" />
+  <text x="625" y="477" fill="#FFB84D" font-size="10" text-anchor="middle" class="mono">private</text>
+
+  <!-- Amazon S3 Bucket -->
+  <rect x="666" y="450" width="236" height="76" rx="9" fill="#192235" stroke="#FF9900" stroke-width="1.4" />
+  <text x="784" y="479" fill="#F5F7FA" font-size="14" font-weight="700" text-anchor="middle">Amazon S3 Bucket</text>
+  <text x="784" y="497" fill="#9FAEC4" font-size="11" text-anchor="middle">Static site files, event posters,</text>
+  <text x="784" y="513" fill="#9FAEC4" font-size="11" text-anchor="middle">PDFs &amp; media (private origin)</text>
+
+  <!-- Upload note inside Option 2 -->
+  <text x="784" y="544" fill="#7C8CA4" font-size="10" text-anchor="middle" class="mono">Uploaded via AWS CLI / GitHub Actions + IAM</text>
+
+  <!-- Bottom disclaimer note -->
+  <rect x="36" y="596" width="908" height="36" rx="8" fill="#121A2B" stroke="rgba(226,232,240,0.12)" stroke-width="1" />
+  <text x="490" y="619" fill="#9FAEC4" font-size="12" text-anchor="middle">
+    Current deployment uses Option 1 (no separate S3 bucket is created). Option 2 shows how S3 + CloudFront works for manual hosting or future club media uploads.
+  </text>
+</svg>

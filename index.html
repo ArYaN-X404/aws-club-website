@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Club — Learn the cloud by building on it</title>
+  <meta name="description" content="Student AWS Club page with sample events, workshops, core AWS service guides, a quick quiz, and how to join.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky frosted navigation bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="AWS Club home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AWS Club</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link active" aria-current="page">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#events" class="nav-link">Events</a>
+        <a href="#resources" class="nav-link">Resources</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#join" class="nav-link nav-cta">Join</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- Atmospheric editorial hero + live animated cloud topology card -->
+    <section class="hero" id="home">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-horizon" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-mask">
+            <div class="sample-pill hero-anim" role="note">
+              <span class="sample-dot" aria-hidden="true"></span>
+              <span>Sample content: club details and events are for demonstration.</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-mask">
+              <span class="hero-line hero-anim hero-anim-1">AWS Club<span class="accent-dot">.</span></span>
+            </span>
+          </h1>
+          <p class="hero-subtitle">
+            <span class="hero-mask">
+              <span class="hero-line hero-anim hero-anim-2">Learn the cloud by building on it.</span>
+            </span>
+          </p>
+
+          <div class="hero-actions hero-anim hero-anim-3">
+            <a href="#join" class="btn btn-primary btn-sheen">
+              Join the Club
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#resources" class="btn btn-ghost">Explore Resources</a>
+          </div>
+
+          <ul class="hero-notes hero-anim hero-anim-4" aria-label="Club highlights">
+            <li>Beginner-friendly</li>
+            <li>Hands-on projects</li>
+            <li>Open to all students</li>
+          </ul>
+        </div>
+
+        <!-- Signature interactive panel: animated deployment topology + sliding service explorer -->
+        <aside class="stack-card spotlight-card" id="heroStackCard" aria-label="Interactive cloud overview">
+          <div class="stack-top">
+            <span class="mono-label">THIS SITE'S TOPOLOGY</span>
+            <a href="architecture.svg" target="_blank" rel="noopener noreferrer" class="status-tag status-link" title="Open full architecture diagram">
+              Architecture diagram
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Animated inline SVG topology mirroring architecture.svg -->
+          <div class="topology-canvas" aria-label="Deployment flow: Developer pushes to GitHub to AWS Amplify Hosting, and Visitors connect through Amazon CloudFront managed by Amplify to Amplify Hosting.">
+            <svg class="topology-svg" viewBox="0 0 460 198" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live deployment and visitor flow diagram">
+              <defs>
+                <linearGradient id="amberEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FF9900" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#FFB84D" stop-opacity="0.95" />
+                </linearGradient>
+                <linearGradient id="skyEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle AWS Cloud boundary -->
+              <rect x="282" y="10" width="170" height="178" rx="12" fill="rgba(255, 153, 0, 0.035)" stroke="rgba(255, 153, 0, 0.34)" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="294" y="25" class="topo-boundary-label">AWS CLOUD</text>
+
+              <!-- Static base connector rails -->
+              <path d="M98 56 H144" stroke="rgba(226, 232, 240, 0.16)" stroke-width="1.5" />
+              <path d="M242 56 H294" stroke="rgba(255, 153, 0, 0.24)" stroke-width="1.5" />
+              <path d="M98 144 H294" stroke="rgba(56, 189, 248, 0.24)" stroke-width="1.5" />
+              <path d="M369 118 V86" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.5" />
+
+              <!-- Animated flowing packet dashes (deploy flow: amber) -->
+              <path class="topo-pulse topo-pulse-amber" d="M98 56 H144" stroke="url(#amberEdge)" stroke-width="2" stroke-linecap="round" />
+              <path class="topo-pulse topo-pulse-amber topo-delay-1" d="M242 56 H294" stroke="url(#amberEdge)" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Animated flowing packet dashes (visitor flow: sky) -->
+              <path class="topo-pulse topo-pulse-sky" d="M98 144 H294" stroke="url(#skyEdge)" stroke-width="2" stroke-linecap="round" />
+              <path class="topo-pulse topo-pulse-sky topo-delay-2" d="M369 118 V86" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Edge arrowheads -->
+              <polygon points="145,56 138,52.5 138,59.5" fill="rgba(255, 184, 77, 0.72)" />
+              <polygon points="295,56 288,52.5 288,59.5" fill="#FFB84D" />
+              <polygon points="295,144 288,140.5 288,147.5" fill="#7DD3FC" />
+              <polygon points="369,84 365.5,91 372.5,91" fill="#7DD3FC" />
+
+              <!-- Path labels -->
+              <text x="121" y="47" text-anchor="middle" class="topo-edge-label">push</text>
+              <text x="268" y="47" text-anchor="middle" class="topo-edge-label topo-edge-amber">deploy</text>
+              <text x="196" y="135" text-anchor="middle" class="topo-edge-label topo-edge-sky">HTTPS request</text>
+
+              <!-- Lane labels -->
+              <text x="10" y="22" class="topo-lane-label">DEPLOY FLOW</text>
+              <text x="10" y="110" class="topo-lane-label">VISITOR FLOW</text>
+
+              <!-- Node: Developer -->
+              <g class="topo-node">
+                <rect x="8" y="32" width="90" height="48" rx="9" fill="#0B111C" stroke="rgba(226, 232, 240, 0.16)" />
+                <circle cx="20" cy="44" r="3" fill="#FF9900" class="topo-status-dot" />
+                <text x="53" y="54" text-anchor="middle" class="topo-title">Developer</text>
+                <text x="53" y="69" text-anchor="middle" class="topo-sub">HTML/CSS/JS</text>
+              </g>
+
+              <!-- Node: GitHub -->
+              <g class="topo-node">
+                <rect x="146" y="32" width="96" height="48" rx="9" fill="#0B111C" stroke="rgba(226, 232, 240, 0.16)" />
+                <circle cx="158" cy="44" r="3" fill="#FF9900" class="topo-status-dot topo-dot-2" />
+                <text x="194" y="54" text-anchor="middle" class="topo-title">GitHub</text>
+                <text x="194" y="69" text-anchor="middle" class="topo-sub">Repository</text>
+              </g>
+
+              <!-- Node: AWS Amplify Hosting -->
+              <g class="topo-node topo-node-accent">
+                <rect x="296" y="32" width="146" height="50" rx="9" fill="rgba(255, 153, 0, 0.1)" stroke="rgba(255, 153, 0, 0.56)" />
+                <circle cx="309" cy="45" r="3.2" fill="#FF9900" class="topo-status-dot topo-dot-3" />
+                <circle cx="309" cy="45" r="6" stroke="#FF9900" stroke-width="1" opacity="0.5" class="topo-ping" />
+                <text x="372" y="54" text-anchor="middle" class="topo-title topo-title-bright">Amplify Hosting</text>
+                <text x="372" y="69" text-anchor="middle" class="topo-sub">Static HTTPS host</text>
+              </g>
+
+              <!-- Node: Visitor -->
+              <g class="topo-node">
+                <rect x="8" y="120" width="90" height="48" rx="9" fill="#0B111C" stroke="rgba(226, 232, 240, 0.16)" />
+                <circle cx="20" cy="132" r="3" fill="#38BDF8" class="topo-status-dot topo-dot-2" />
+                <text x="53" y="142" text-anchor="middle" class="topo-title">Visitor</text>
+                <text x="53" y="157" text-anchor="middle" class="topo-sub">Browser</text>
+              </g>
+
+              <!-- Node: Amazon CloudFront -->
+              <g class="topo-node topo-node-sky">
+                <rect x="296" y="120" width="146" height="52" rx="9" fill="rgba(56, 189, 248, 0.08)" stroke="rgba(56, 189, 248, 0.42)" />
+                <circle cx="309" cy="133" r="3.2" fill="#38BDF8" class="topo-status-dot topo-dot-4" />
+                <circle cx="309" cy="133" r="6" stroke="#38BDF8" stroke-width="1" opacity="0.5" class="topo-ping topo-ping-delay" />
+                <text x="372" y="141" text-anchor="middle" class="topo-title topo-title-bright">CloudFront</text>
+                <text x="372" y="155" text-anchor="middle" class="topo-sub topo-sub-sky">managed by Amplify</text>
+                <text x="372" y="166" text-anchor="middle" class="topo-micro">Edge CDN</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stack-divider"></div>
+
+          <div class="explorer-head">
+            <span class="mono-label">EXPLORE A SERVICE</span>
+            <a href="#resources" class="mini-link">View all 6 &rarr;</a>
+          </div>
+
+          <div class="service-tabs" id="heroServiceTabs" role="tablist" aria-label="Quick AWS service preview">
+            <span class="tab-indicator" id="serviceTabIndicator" aria-hidden="true"></span>
+            <!-- Populated by script.js -->
+          </div>
+
+          <div class="service-preview" id="heroServicePreview" role="tabpanel" aria-live="polite">
+            <!-- Populated by script.js -->
+          </div>
+        </aside>
+      </div>
+      <div class="hero-hairline" aria-hidden="true"></div>
+    </section>
+
+    <!-- About section: editorial sticky split with hover-accented hairline rows -->
+    <section class="section" id="about">
+      <div class="container about-layout">
+        <div class="about-intro reveal">
+          <p class="eyebrow">About</p>
+          <h2>Built for students who want to understand how the cloud actually works.</h2>
+          <p class="section-desc">
+            Instead of memorizing slides, we pick one concept at a time, test it in a browser or editor, and help each other debug when things break.
+          </p>
+        </div>
+
+        <div class="pillars-list">
+          <article class="pillar-row reveal" tabindex="0">
+            <span class="pillar-bar" aria-hidden="true"></span>
+            <span class="pillar-num">01</span>
+            <div class="pillar-body">
+              <div class="pillar-title-row">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </span>
+                <h3>Learn</h3>
+              </div>
+              <p>Beginner sessions on cloud basics, core services, and how real web apps run online.</p>
+            </div>
+          </article>
+
+          <article class="pillar-row reveal" tabindex="0">
+            <span class="pillar-bar" aria-hidden="true"></span>
+            <span class="pillar-num">02</span>
+            <div class="pillar-body">
+              <div class="pillar-title-row">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </span>
+                <h3>Build</h3>
+              </div>
+              <p>Small hands-on projects—from hosting a static site to writing your first serverless function.</p>
+            </div>
+          </article>
+
+          <article class="pillar-row reveal" tabindex="0">
+            <span class="pillar-bar" aria-hidden="true"></span>
+            <span class="pillar-num">03</span>
+            <div class="pillar-body">
+              <div class="pillar-title-row">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                <h3>Connect</h3>
+              </div>
+              <p>Peer support, study groups, and friendly discussions with students learning alongside you.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events and workshops: unified agenda sheet with sliding filter pill -->
+    <section class="section section-alt" id="events">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <p class="eyebrow">Schedule</p>
+            <h2>Events and Workshops</h2>
+            <p class="section-desc">Sample lineup showing what the club plans to run during the semester.</p>
+          </div>
+
+          <div class="filter-bar" id="filterBar" role="group" aria-label="Filter events by type">
+            <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="event" aria-pressed="false">Events</button>
+            <button type="button" class="filter-btn" data-filter="workshop" aria-pressed="false">Workshops</button>
+          </div>
+        </div>
+
+        <div class="agenda-sheet spotlight-card reveal" id="eventsGrid" aria-live="polite">
+          <!-- Rendered by script.js from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AWS learning resources: 3x2 spotlight + subtle tilt grid -->
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Resources</p>
+          <h2>Six core AWS services to start with</h2>
+          <p class="section-desc">Short plain-English notes, a practical example, and the official AWS page for each service.</p>
+        </div>
+
+        <div class="resources-grid" id="resourcesGrid">
+          <!-- Rendered by script.js from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive quiz section -->
+    <section class="section section-alt" id="quiz">
+      <div class="container quiz-layout">
+        <div class="quiz-intro reveal">
+          <p class="eyebrow">Practice</p>
+          <h2>Quick AWS Quiz</h2>
+          <p class="section-desc">
+            Five questions on EC2, S3, Lambda, DynamoDB, IAM, and CloudFront. Click an option or press <code>1</code>–<code>4</code>.
+          </p>
+        </div>
+
+        <div class="quiz-box spotlight-card reveal" id="quizBox">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Join us / recruitment focal sheet -->
+    <section class="section" id="join">
+      <div class="container">
+        <div class="join-panel spotlight-card reveal" id="joinPanel">
+          <div class="join-ambient" aria-hidden="true"></div>
+          <div class="join-info">
+            <p class="eyebrow">Join Us</p>
+            <h2>Open to any student interested in cloud</h2>
+            <p class="section-desc">
+              Whether you are just getting started with HTML or exploring backend deployments, you are welcome to join and learn at your own pace.
+            </p>
+            <a id="joinFormLink" href="#" class="btn btn-primary btn-sheen" target="_blank" rel="noopener noreferrer">
+              Fill the Join Form
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <p class="form-note">Sample link — set <code>FORM_URL</code> in <code>data.js</code>.</p>
+          </div>
+
+          <ol class="steps-track" id="stepsTrack">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <h3>Fill the form</h3>
+                <p>Share your name, year, and what you want to learn in cloud computing.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <h3>Attend orientation</h3>
+                <p>Join our kickoff session to meet the group and hear about upcoming workshops.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <h3>Start building</h3>
+                <p>Pick a small beginner project and learn by deploying it yourself.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>AWS Club</span>
+        </div>
+        <p class="footer-note">Sample content — placeholder contact details and links for demonstration.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:awsclub@example.edu" class="footer-link">
+          awsclub@example.edu <span class="sample-chip">Sample</span>
+        </a>
+        <div class="social-row">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+          <span class="sample-chip">Sample links</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Classic scripts keep offline file:// preview and Amplify static deploy working identically -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
